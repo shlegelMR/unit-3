@@ -153,7 +153,7 @@ function renderLogs(rows) {
     if (!Array.isArray(rows) || rows.length === 0) {
         const tr = document.createElement('tr');
         const td = document.createElement('td');
-        td.textContent = 'Записей в журнале пока нет';
+        td.textContent = 'Записи отсуствуют';
         tr.appendChild(td);
         logsTbody.appendChild(tr);
         return;
@@ -189,14 +189,14 @@ async function loadLogs() {
         const rows = await fetchJSON('/api/logs');
         renderLogs(rows);
     } catch (err) {
-        setStatus('Не удалось загрузить журнал: ' + err.message, 'error');
+        setStatus('Ошибка: ' + err.message, 'error');
     }
 }
 
 async function runTraining(simulateError = false) {
     trainBtn.disabled = true;
     trainErrorBtn.disabled = true;
-    setStatus('Идёт дообучение модели...', 'pending');
+    setStatus('дообучение', 'pending');
     try {
         const d = await fetchJSON('/api/train', {
             method: 'POST',
@@ -208,7 +208,7 @@ async function runTraining(simulateError = false) {
             'ok'
         );
     } catch (err) {
-        setStatus('Ошибка обучения: ' + err.message, 'error');
+        setStatus('Ошибка: ' + err.message, 'error');
     } finally {
         await loadLogs();
         trainBtn.disabled = false;
