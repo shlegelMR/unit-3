@@ -196,7 +196,7 @@ async function loadLogs() {
 async function runTraining(simulateError = false) {
     trainBtn.disabled = true;
     trainErrorBtn.disabled = true;
-    setStatus('дообучение', 'pending');
+    setStatus('Дообучение', 'pending');
     try {
         const d = await fetchJSON('/api/train', {
             method: 'POST',
